@@ -1,15 +1,15 @@
 // ==UserScript==
 // @name         OGGO Data – Projet Chaud Auto
 // @namespace    https://github.com/BiggerThanTheMall/tampermonkey-ltoa
-// @version      1.4
+// @version      1.5
 // @description  Coche automatiquement le switch pour passer en Projet chaud sur la page des offres et ajoute clients@ltoa-assurances.fr en CC sur l'envoi de devis
 // @author       LTOA
 // @match        https://avenirprevoyanceetpatrimoine.oggo-data.net/admin/insurance/projects/*/offers*
 // @run-at       document-idle
 // @grant        none
 
-// @updateURL    https://raw.githubusercontent.com/BiggerThanTheMall/tampermonkey-ltoa/main/OGGO-Projet-Chaud-Auto.user.js
-// @downloadURL  https://raw.githubusercontent.com/BiggerThanTheMall/tampermonkey-ltoa/main/OGGO-Projet-Chaud-Auto.user.js
+// @updateURL    https://raw.githubusercontent.com/BiggerThanTheMall/OGGO-DATA-Projet-Chaud/main/OGGO-Projet-Chaud-Auto.user.js
+// @downloadURL  https://raw.githubusercontent.com/BiggerThanTheMall/OGGO-DATA-Projet-Chaud/main/OGGO-Projet-Chaud-Auto.user.js
 // ==/UserScript==
 
 (function() {
