@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         OGGO Data – Projet Chaud Auto
 // @namespace    https://github.com/BiggerThanTheMall/tampermonkey-ltoa
-// @version      1.5
-// @description  Coche automatiquement le switch pour passer en Projet chaud sur la page des offres et ajoute clients@ltoa-assurances.fr en CC sur l'envoi de devis
+// @version      1.5.1
+// @description  Coche automatiquement le switch pour passer en Projet chaud sur la page des offres et renseigne uniquement un champ CC vide lors de l’envoi de devis
 // @author       LTOA
 // @match        https://avenirprevoyanceetpatrimoine.oggo-data.net/admin/insurance/projects/*/offers*
 // @run-at       document-idle
@@ -33,17 +33,13 @@
     function ajouterEmailCC() {
         const ccInput = document.querySelector('input#edit-cc-0');
 
-        if (ccInput) {
-            if (!ccInput.value.includes('clients@ltoa-assurances.fr')) {
-                ccInput.value = 'clients@ltoa-assurances.fr';
-                ccInput.dispatchEvent(new Event('input', { bubbles: true }));
-                ccInput.dispatchEvent(new Event('change', { bubbles: true }));
-                console.log('Email clients@ltoa-assurances.fr ajouté en CC');
-                return true;
-            }
-            return true;
-        }
-        return false;
+        if (!ccInput) return false;
+        // Préserver le destinataire saisi et les champs que la page a verrouillés.
+        if (ccInput.value.trim() || ccInput.matches('[disabled],[readonly]')) return true;
+        ccInput.value = 'clients@ltoa-assurances.fr';
+        ccInput.dispatchEvent(new Event('input', { bubbles: true }));
+        ccInput.dispatchEvent(new Event('change', { bubbles: true }));
+        return true;
     }
 
     // Détecter sur quelle page on est
